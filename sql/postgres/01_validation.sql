@@ -66,16 +66,15 @@ FROM public.sales
 WHERE units_sold IS NOT NULL AND units_sold <> trunc(units_sold);
 
 -- 8. Total consistency = product + maintenance + parts + support.
--- Null components are treated as absent for this check and are not modified.
+-- Missing components are unknown; inspect indeterminate rows separately.
 SELECT COUNT(*) AS rows_checked,
        COUNT(*) FILTER (
          WHERE total IS NOT NULL
-           AND total <> COALESCE(product, 0) + COALESCE(maintenance, 0)
-                            + COALESCE(parts, 0) + COALESCE(support, 0)
+           AND total <> product + maintenance + parts + support
        ) AS inconsistent_total_rows,
-       MAX(ABS(total - (COALESCE(product, 0) + COALESCE(maintenance, 0)
-                        + COALESCE(parts, 0) + COALESCE(support, 0))))
-         FILTER (WHERE total IS NOT NULL) AS max_absolute_difference
+       COUNT(*) FILTER (WHERE total IS NULL OR product IS NULL OR maintenance IS NULL
+                         OR parts IS NULL OR support IS NULL) AS indeterminate_rows,
+       MAX(ABS(total - (product + maintenance + parts + support))) AS max_absolute_difference
 FROM public.sales;
 
 -- 9. Negative and extreme values: review signals, not automatic errors.

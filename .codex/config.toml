@@ -1,0 +1,35 @@
+# Inherit the signed-in user's model. No API billing or global settings changes.
+model_reasoning_effort = "medium"
+service_tier = "default"
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 2
+
+[agents.coordinator]
+description = "Bounded milestone planning only when explicitly delegated; the primary session normally coordinates."
+config_file = "agents/coordinator.toml"
+
+[agents.prompt-reviewer]
+description = "Read-only preflight of scope, inputs, outputs, ownership and verification before delegation."
+config_file = "agents/prompt-reviewer.toml"
+
+[agents.source-ingestion]
+description = "Provenance, data contracts, schema validation and reproducible ingestion."
+config_file = "agents/source-ingestion.toml"
+
+[agents.data-modeling-metrics]
+description = "SQL schemas, table grain, keys, joins, denominators and metric reconciliation."
+config_file = "agents/data-modeling-metrics.toml"
+
+[agents.quality-reproducibility]
+description = "Fresh quality checks, regression tests and reproducibility evidence."
+config_file = "agents/quality-reproducibility.toml"
+
+[agents.statistical-reviewer]
+description = "Read-only review of estimates, uncertainty, temporal leakage and scientific claims."
+config_file = "agents/statistical-reviewer.toml"
+
+[agents.delivery-review]
+description = "Read-only independent review of code, tests, charts, documentation and reproducibility claims."
+config_file = "agents/delivery-review.toml"

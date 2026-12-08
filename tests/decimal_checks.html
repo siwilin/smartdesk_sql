@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Decimal regression checks</title><body><pre id="result">Running</pre>
+<script src="../dashboard/decimal.js"></script><script>
+const checks=[];
+function eq(name,actual,expected){if(actual!==expected)throw new Error(name+': '+actual+' != '+expected);checks.push(name)}
+eq('negative money',exactText([{v:'-1.50'}],'v'),'-1.50');
+eq('negative sub-unit',exactText([{v:'-0.50'}],'v'),'-0.50');
+eq('signed cancellation',exactText([{v:'-1.50'},{v:'1.50'}],'v'),'0.00');
+eq('integer and decimal',exactText([{v:'2'},{v:'0.01'}],'v'),'2.01');
+eq('exact addition',exactText([{v:'0.10'},{v:'0.20'}],'v'),'0.30');
+eq('large exact sum',exactText([{v:'9007199254740993.01'},{v:'0.01'}],'v'),'9007199254740993.02');
+eq('full unit precision',exactText([{units_sold:'1.2345'},{units_sold:'-0.0005'}],'units_sold'),'1.2340');
+eq('unknown',exactText([{v:null}],'v'),null);
+eq('empty',exactText([],'v'),null);
+eq('zero',exactText([{v:'0'}],'v'),'0.00');
+eq('formatted units',formatExact('1.2345'),'1.2345');
+let rejected=false;try{exactText([{v:'1.234'}],'v')}catch(e){rejected=true}eq('sub-cent money rejected',rejected,true);
+document.getElementById('result').textContent=JSON.stringify({passed:checks.length,failed:0,checks});
+</script></body></html>

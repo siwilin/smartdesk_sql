@@ -1,0 +1,4 @@
+# Stable source and deterministic generated-demo bytes on every platform.
+* text=auto eol=lf
+# Preserve the original academic submission's working-tree byte representation.
+sql/snowflake/original_analysis.sql text eol=crlf

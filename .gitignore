@@ -33,3 +33,16 @@ Thumbs.db
 results/*.csv
 results/*.tsv
 results/*.xlsx
+
+# Local agent runtime output (keep reviewed .codex config and roles tracked).
+.codex/logs/
+.codex/sessions/
+.codex/history*
+.codex/auth.json
+.codex/auth.*.json
+logs/
+*.log
+
+# Private derived academic outputs and generated dashboard (regenerate locally).
+results/local/
+dashboard/dist/

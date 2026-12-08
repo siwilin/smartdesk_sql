@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "template_name": "data-project-agent-template",
+  "template_version": "1.0.0",
+  "integration_mode": "reviewed_subset_into_existing_project",
+  "integration_date": "2026-12-03",
+  "baseline_commit": "6a7c66ba073b77074837721bade69d853a8f0bbb",
+  "installer_executed": false,
+  "files": [
+    {
+      "path": ".codex/config.toml",
+      "source_sha256": "750b040148310efa8b9214e814f6afd276d31a73ee3995ab6d049c3f300dd3ed",
+      "installed_sha256": "750b040148310efa8b9214e814f6afd276d31a73ee3995ab6d049c3f300dd3ed",
+      "mode": "copied"
+    },
+    {
+      "path": ".codex/agents/coordinator.toml",
+      "source_sha256": "d5cf90e46acc711dbd1af9393c12200182961501ce1d411d1b179d707f303913",
+      "installed_sha256": "59994d0b9973b7710deecc431c3a0901370c2e9187f2cb2b74c6cb183d4bf165",
+      "mode": "adapted_for_smart_desk"
+    },
+    {
+      "path": ".codex/agents/prompt-reviewer.toml",
+      "source_sha256": "7882e43037c9ce90f530190070f8e299ce713f43eb6244d5679aab79e988741f",
+      "installed_sha256": "5c7117b9a744c3590727ceef44aab7a4e4f57351d71e48422afd7a2c9939662b",
+      "mode": "adapted_for_smart_desk"
+    },
+    {
+      "path": ".codex/agents/source-ingestion.toml",
+      "source_sha256": "e3bb05700e12e3dc60e8b5a65d0d2b00e661ad4339da2dd9467bd0241e7ae22f",
+      "installed_sha256": "b8f8ac44cc92a9cf6ba3899ebafa50bc10df4f3edd756b10ddfa936813362340",
+      "mode": "adapted_for_smart_desk"
+    },
+    {
+      "path": ".codex/agents/data-modeling-metrics.toml",
+      "source_sha256": "6188609a83b278f39158995b69773a46e7aede6cd2e81683f38f680afd32dd0d",
+      "installed_sha256": "9c903c521c31fd181c76bc355638eac6226fb4fbb365c79a4a5553f830bcdd99",
+      "mode": "adapted_for_smart_desk"
+    },
+    {
+      "path": ".codex/agents/quality-reproducibility.toml",
+      "source_sha256": "7920320d477cfe8f82e8d2ac74fcdc283d8bb2a95acc989bde63d8bf4d4ad52a",
+      "installed_sha256": "1e2abda2148aca4d2b53f92824d51b7f33d47ea965e483013ace7bf7486b1923",
+      "mode": "adapted_for_smart_desk"
+    },
+    {
+      "path": ".codex/agents/statistical-reviewer.toml",
+      "source_sha256": "953dfd1755a63dce2419a182a4a07a2be8f6f1840dc2042f7ad2e2737156cf14",
+      "installed_sha256": "8d4e1841b575694a6054fc20ec1b4cd5fe687ba8e018b84ca0a1d5491cc076d6",
+      "mode": "adapted_for_smart_desk"
+    },
+    {
+      "path": ".codex/agents/delivery-review.toml",
+      "source_sha256": "01b433ceacc2b63eacd24499c729b5e52f39c2d8a1cbf9398870d3511c3fa8bc",
+      "installed_sha256": "70c324101c19196de72438ac2ab52b0d069eb62dc96e1e64341d9f863a318918",
+      "mode": "adapted_for_smart_desk"
+    },
+    {
+      "path": "scripts/check_agents.py",
+      "source_sha256": "f6d4e37e0806f16acbe0b72e4246748678f9f483494af65f63d1aabb6f81aaed",
+      "installed_sha256": "f6d4e37e0806f16acbe0b72e4246748678f9f483494af65f63d1aabb6f81aaed",
+      "mode": "copied"
+    },
+    {
+      "path": "scripts/validate_codex.py",
+      "source_sha256": "25afb4923dd7680a127cbaf8d84e255a8aa515efdbaea5982dca0c14b2cabcfa",
+      "installed_sha256": "25afb4923dd7680a127cbaf8d84e255a8aa515efdbaea5982dca0c14b2cabcfa",
+      "mode": "copied"
+    }
+  ],
+  "project_specific_files": [
+    "AGENTS.md",
+    "PROJECT.md",
+    "NEXT.md",
+    "docs/ROLES.md",
+    "docs/AGENT_SETUP.md",
+    "prompts/kickoff.md",
+    "prompts/readonly_review.md"
+  ],
+  "existing_files_appended": [
+    "README.md",
+    ".gitignore"
+  ],
+  "validation": {
+    "static_registry": "PASS",
+    "native_strict_startup": "PASS",
+    "codex_version": "0.173.0-alpha.4.1",
+    "live_agent_execution": "NOT RUN",
+    "sql_execution": "NOT RUN"
+  }
+}

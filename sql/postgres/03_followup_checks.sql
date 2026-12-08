@@ -17,11 +17,10 @@ WHERE units_sold IS NOT NULL
 
 -- 3. Locate the row whose component sum differs from total.
 SELECT *,
-       total - (COALESCE(product, 0) + COALESCE(maintenance, 0)
-                + COALESCE(parts, 0) + COALESCE(support, 0)) AS difference
+       total - (product + maintenance + parts + support) AS difference
 FROM public.sales
-WHERE total <> (COALESCE(product, 0) + COALESCE(maintenance, 0)
-                + COALESCE(parts, 0) + COALESCE(support, 0));
+WHERE total <> (product + maintenance + parts + support);
+-- Null-component rows are indeterminate, not matches; inspect them in 04.
 
 -- 4. Regional growth composition: product versus associated services.
 -- Associated services = maintenance + support + parts.
@@ -29,8 +28,8 @@ WHERE total <> (COALESCE(product, 0) + COALESCE(maintenance, 0)
 WITH regional AS (
     SELECT a.region, s.year,
            SUM(s.product) AS product,
-           SUM(COALESCE(s.maintenance, 0) + COALESCE(s.support, 0)
-               + COALESCE(s.parts, 0)) AS services_associated,
+           CASE WHEN COUNT(*) FILTER (WHERE s.maintenance IS NULL OR s.support IS NULL OR s.parts IS NULL) = 0
+                THEN SUM(s.maintenance + s.support + s.parts) END AS services_associated,
            SUM(s.total) AS sales
     FROM public.sales s
     JOIN public.accounts a ON a.account = s.account
@@ -56,6 +55,7 @@ SELECT region,
        ROUND(100.0 * (services_2021 - services_2020) / NULLIF(services_2020, 0), 2) AS services_growth_pct,
        sales_2020, sales_2021,
        CASE WHEN sales_2020 IS NULL OR sales_2021 IS NULL
-            THEN 'incomplete_year_coverage' ELSE 'comparable' END AS coverage_status
+            THEN 'incomplete_year_coverage'
+            ELSE 'observed_change_see_04_coverage_and_account_mix' END AS coverage_status
 FROM pivoted
 ORDER BY sales_2021 - sales_2020 DESC NULLS LAST;

@@ -24,7 +24,11 @@ SELECT a.region, a.country,
        ROUND(AVG(s.total), 2) AS average_sales_row_total,
        ROUND(AVG(s.units_sold), 2) AS average_sales_row_units,
        ROUND(AVG(s.profit), 2) AS average_sales_row_profit,
-       COUNT(*) AS sales_rows
+       COUNT(*) AS sales_rows,
+       COUNT(s.total) AS sales_average_denominator,
+       COUNT(s.profit) AS profit_average_denominator,
+       COUNT(s.units_sold) AS units_average_denominator,
+       COUNT(DISTINCT s.account) AS observed_accounts
 FROM public.sales s
 JOIN public.accounts a ON a.account = s.account
 WHERE a.region IN ('APAC', 'EMEA')
@@ -42,13 +46,15 @@ JOIN public.accounts a ON a.account = s.account
 WHERE EXISTS (
     SELECT 1 FROM public.forecasts f
     WHERE f.account = s.account
-      AND f.prediction_category IN ('Commit', 'Committed')
+      AND f.prediction_category = 'Commit'
       AND f.forecast > 500000
 )
 GROUP BY a.industry
 ORDER BY total_profit DESC;
 
 -- Question 4. Actual 2021 profit versus 2022 forecast by category.
+-- Assignment pp. 3-4 and 7 defines both as profit in dollars; age is in days.
+-- Forecast entries are unweighted; this is neither realised growth nor accuracy.
 -- NULL means that side has no data; missing data is not converted to zero.
 WITH sales_2021 AS (
     SELECT category, SUM(profit) AS actual_profit_2021, COUNT(*) AS sales_rows_2021
@@ -75,8 +81,8 @@ WITH regional AS (
            SUM(s.profit) AS profit,
            SUM(s.units_sold) AS units_sold,
            SUM(s.product) AS product,
-           SUM(COALESCE(s.maintenance, 0) + COALESCE(s.support, 0)
-               + COALESCE(s.parts, 0)) AS services_associated
+           CASE WHEN COUNT(*) FILTER (WHERE s.maintenance IS NULL OR s.support IS NULL OR s.parts IS NULL) = 0
+                THEN SUM(s.maintenance + s.support + s.parts) END AS services_associated
     FROM public.sales s
     JOIN public.accounts a ON a.account = s.account
     WHERE s.year IN (2020, 2021)
@@ -103,7 +109,8 @@ SELECT region, sales_2020, sales_2021,
        ROUND(100.0 * (product_2021 - product_2020) / NULLIF(product_2020, 0), 2) AS product_growth_pct,
        services_2020, services_2021, services_2021 - services_2020 AS services_delta,
        ROUND(100.0 * (services_2021 - services_2020) / NULLIF(services_2020, 0), 2) AS services_growth_pct,
-       CASE WHEN sales_2020 IS NULL OR sales_2021 IS NULL THEN 'incomplete_year_coverage' ELSE 'comparable' END AS coverage_status
+       CASE WHEN sales_2020 IS NULL OR sales_2021 IS NULL THEN 'incomplete_year_coverage'
+            ELSE 'observed_change_see_04_coverage_and_account_mix' END AS coverage_status
 FROM pivoted
 ORDER BY profit_delta DESC NULLS LAST;
 
